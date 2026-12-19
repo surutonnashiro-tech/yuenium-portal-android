@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yuenium</string>
+    <string name="notif_channel_name">Status Latar Belakang Yuenium</string>
+    <string name="notif_channel_desc">Notifikasi ringan agar Yuenium tetap aktif di latar belakang.</string>
+    <string name="notif_title">Yuenium Aktif</string>
+    <string name="notif_text">Mode latar belakang ringan sedang berjalan. Ketuk untuk membuka.</string>
+    <string name="notif_action_stop">Hentikan</string>
+    <string name="offline_title">Tidak Ada Koneksi Internet</string>
+    <string name="offline_desc">Periksa jaringan HP Anda lalu tekan muat ulang.</string>
+    <string name="offline_retry">Muat Ulang</string>
+</resources>
