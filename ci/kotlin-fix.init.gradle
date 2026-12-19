@@ -1,0 +1,10 @@
+// Force merged kotlin-stdlib versions to avoid duplicate-class failures
+// (kotlin-stdlib 1.8.22 already contains the jdk7/jdk8 classes).
+allprojects {
+    configurations.all {
+        resolutionStrategy {
+            force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+            force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+        }
+    }
+}
