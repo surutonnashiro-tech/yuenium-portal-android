@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'id.yuenium.portal'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.yuenium.portal'
+        // Mendukung Android 6.0 Marshmallow ke atas
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    // Konfigurasi penandatanganan rilis.
+    // Keystore dipulihkan dari release-config/ oleh GitHub Actions (lihat release.yml).
+    // Password bisa ditimpa lewat environment variable bila nanti dipindah ke Actions Secrets.
+    signingConfigs {
+        yueniumRelease {
+            storeFile rootProject.file('yuenium-release.keystore')
+            storePassword System.getenv('YUENIUM_STORE_PASSWORD') ?: 'yuenium2026'
+            keyAlias 'yuenium'
+            keyPassword System.getenv('YUENIUM_KEY_PASSWORD') ?: 'yuenium2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // SigningConfig hanya dipasang bila file keystore tersedia (build rilis CI)
+            if (rootProject.file('yuenium-release.keystore').exists()) {
+                signingConfig signingConfigs.yueniumRelease
+            }
+        }
+        debug {
+            applicationIdSuffix '.debug'
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}
